@@ -1,0 +1,67 @@
+{
+    "name": "greenifier_demo",
+    "topologies": [
+        {
+            "pathToFile": "topologies/optimizer_topology.json"
+        }
+    ],
+    "workloads": [
+        {
+            "pathToFile": "workloadTraces/optimizer_output",
+            "type": "GreenifierWorkload"
+        }
+    ],
+    "allocationPolicies": [
+        {
+            "type": "prefab",
+            "policyName": "Mem"
+        },
+        {
+            "type": "prefab",
+            "policyName": "Duration"
+        },
+        {
+            "type": "prefab",
+            "policyName": "EnergyConsumption"
+        },
+        {
+            "type": "timeshift",
+            "filters": [
+                {
+                    "type": "Compute"
+                },
+                {
+                    "type": "VCpu",
+                    "allocationRatio": 1.0
+                },
+                {
+                    "type": "Ram",
+                    "allocationRatio": 1.5
+                }
+            ],
+            "weighers": [
+                {
+                    "type": "EnergyConsumption",
+                    "multiplier": -1.0
+                }
+            ],
+            "forecast": true,
+            "taskStopper": {
+                "forecastThreshold": 0.4
+            },
+            "memorize": false
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": 600,
+            "printFrequency": 60,
+            "filesToExport": [
+                "host",
+                "powerSource",
+                "service",
+                "task"
+            ]
+        }
+    ]
+}
