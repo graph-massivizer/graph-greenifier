@@ -1,0 +1,42 @@
+{
+    "clusters": [
+        {
+            "name": "C01",
+            "hosts": [
+                {
+                    "name": "Balanced",
+                    "cpu": {
+                        "coreCount": 16,
+                        "coreSpeed": 2500
+                    },
+                    "memory": {
+                        "memorySize": 10000000
+                    }
+                },
+                {
+                    "name": "Performance",
+                    "cpu": {
+                        "coreCount": 16,
+                        "coreSpeed": 2500
+                    },
+                    "memory": {
+                        "memorySize": 10000000
+                    }
+                },
+                {
+                    "name": "Power_Save",
+                    "cpu": {
+                        "coreCount": 16,
+                        "coreSpeed": 2500
+                    },
+                    "memory": {
+                        "memorySize": 10000000
+                    }
+                }
+            ],
+            "powerSource": {
+                "carbonTracePath": "carbonTraces/NL_2021-2024.parquet"
+            }
+        }
+    ]
+}
